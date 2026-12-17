@@ -299,6 +299,18 @@ document.addEventListener('DOMContentLoaded', () => {
                     <input type="text" name="website" class="contact-modal__hp" tabindex="-1" autocomplete="off" aria-hidden="true">
                     <input type="text" name="name" class="contact-modal__input" placeholder="Votre nom" autocomplete="name">
                     <input type="email" name="email" class="contact-modal__input" placeholder="Votre email" autocomplete="email" required>
+                    <div class="contact-modal__project" hidden style="display:none;flex-direction:column;gap:inherit">
+                        <select name="projectType" class="contact-modal__input" aria-label="Type de logiciel">
+                            <option value="">Type de logiciel</option>
+                            <option>Site ou application web</option>
+                            <option>Application mobile</option>
+                            <option>Logiciel de bureau</option>
+                            <option>Outil IA (agent, RAG, LLM)</option>
+                            <option>Autre</option>
+                        </select>
+                        <input type="text" name="budget" class="contact-modal__input" placeholder="Budget envisagé (facultatif)">
+                        <input type="text" name="deadline" class="contact-modal__input" placeholder="Délai souhaité (facultatif)">
+                    </div>
                     <textarea name="message" class="contact-modal__input contact-modal__textarea" placeholder="Votre message" required></textarea>
                     <button type="submit" class="contact-modal__submit">Envoyer</button>
                     <p class="form-status" role="status" aria-live="polite"></p>
@@ -324,6 +336,12 @@ document.addEventListener('DOMContentLoaded', () => {
             if (trigger?.dataset.contactMessage && !form.message.value.trim()) {
                 form.message.value = trigger.dataset.contactMessage;
             }
+            const project = trigger?.hasAttribute('data-contact-project') || false;
+            const fields = modal.querySelector('.contact-modal__project');
+            fields.hidden = !project;
+            fields.style.display = project ? 'flex' : 'none';
+            modal.querySelector('.contact-modal__title').textContent = project ? 'Votre projet de logiciel' : 'Me contacter';
+            form.message.placeholder = project ? 'Décrivez votre besoin' : 'Votre message';
             openedAt = Date.now();
             modal.classList.add('active');
             document.body.style.overflow = 'hidden';
@@ -364,7 +382,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 name: form.name.value.trim(),
                 email,
                 subject,
-                message,
+                message: modal.querySelector('.contact-modal__project').hidden ? message : [
+                    `Type de logiciel : ${form.projectType.value || 'non précisé'}`,
+                    `Budget : ${form.budget.value.trim() || 'non précisé'}`,
+                    `Délai : ${form.deadline.value.trim() || 'non précisé'}`,
+                    '',
+                    message
+                ].join('\n'),
                 botcheck: form.website.value
             }, status);
             if (ok) { lastSentAt = now; form.reset(); }
