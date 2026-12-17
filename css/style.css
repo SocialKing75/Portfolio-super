@@ -1123,20 +1123,14 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
 
 /* Projets entreprise : couleur de l'entreprise (alignée sur les cartes d'expérience) */
 .project__company { display: inline-block; color: white; padding: 0.2rem 0.7rem; border-radius: 1rem; font-size: var(--small-font-size); font-weight: 600; margin-bottom: 0.75rem; }
-.project__card--sadiem { border-top: 4px solid transparent; background: linear-gradient(var(--body-color), var(--body-color)) padding-box, linear-gradient(90deg, hsl(200, 85%, 48%), hsl(265, 70%, 58%)) border-box; }
 .project__card--sadiem .project__company { background: linear-gradient(90deg, hsl(200, 85%, 48%), hsl(265, 70%, 58%)); }
-.project__card--parasitis { border-top: 4px solid hsl(14, 98%, 50%); }
 .project__card--parasitis .project__company { background: hsl(14, 98%, 50%); }
-.project__card--perso { border-top: 4px solid hsl(330, 80%, 55%); }
 .project__card--perso .project__company { background: hsl(330, 80%, 55%); }
 .project__link { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1rem; color: hsl(330, 80%, 55%); font-size: var(--small-font-size); font-weight: var(--font-semi-bold); text-decoration: underline; text-underline-offset: 3px; transition: gap 0.2s ease; }
 .project__link:hover { gap: 0.6rem; }
 /* Projets école : couleur de la formation (alignée sur la timeline) */
-.project__card--master { border-top: 4px solid hsl(14, 98%, 50%); }
 .project__card--master .project__company { background: hsl(14, 98%, 50%); }
-.project__card--licence { border-top: 4px solid hsl(265, 70%, 58%); }
 .project__card--licence .project__company { background: hsl(265, 70%, 58%); }
-.project__card--bts { border-top: 4px solid hsl(200, 85%, 48%); }
 .project__card--bts .project__company { background: hsl(200, 85%, 48%); }
 
 /* ========== Modal ========== */
